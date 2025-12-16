@@ -9,7 +9,7 @@ public class GuessGame {
     GuessGame(int num) {
         this.num = num;
     }
-
+               
     void check() {
         Scanner input = new Scanner(System.in);
 
