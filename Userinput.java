@@ -1,4 +1,4 @@
-import java.util.Scanner;
+import java.util.Scanner;{
 
 public class Userinput {
     public static void main(String[] args) {
@@ -11,4 +11,4 @@ public class Userinput {
         String input = scanner.nextLine();
         System.out.println("You entered: " + input);
     }
-}
+
