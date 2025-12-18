@@ -2,59 +2,53 @@ import java.util.Scanner;
 
 public class GuessGame {
 
-    int secretNum;
-    int num2;
+    int target;
+    int tries;
 
-    
-    GuessGame(int num) {
-        secretNum = num;
+    GuessGame(int target) {
+        this.target = target;
+        this.tries = 0;
     }
 
-    void check() {
+    void playGame() {
+        Scanner sc = new Scanner(System.in);
+        boolean isGuessed = false;
 
-        Scanner input = new Scanner(System.in);
-        boolean check = true;
-        int attempt = 0;
+        while (!isGuessed) {
+            System.out.print("Guess the number: ");
+            int userGuess = sc.nextInt();
+            tries++;
 
-        while (check) {
-            System.out.println("Enter the number from 1 to 100");
-            num2 = input.nextInt();
-            attempt++;
+            int gap = Math.abs(userGuess - target);
 
-        
-            if (num2 == secretNum) {
-                System.out.println("Your number " + num2 + " guess is correct 🎉");
-                System.out.println("You guessed in " + attempt + " attempts");
-                check = false;
+            if (userGuess == target) {
+                System.out.println(" Correct! You found the number.");
+                isGuessed = true;
+            } else if (userGuess < target) {
+                System.out.println("Your guess is smaller.");
+            } else {
+                System.out.println("Your guess is bigger.");
             }
-            else if (num2 > 60 && num2 < 100) {
-                System.out.println("Your number " + num2 + " is closer to the guess number");
-            }
-            else if (num2 < 20 && num2 > 1) {
-                System.out.println("Your number " + num2 + " is too smaller");
-            }
-            else if (num2 < 50 && num2 > 40) {
-                System.out.println("Your number " + num2 + " is smaller");
-            }
-            else if (num2 < 60 && num2 > 50) {
-                System.out.println("Your number " + num2 + " is smaller");
-            }
-            else if (num2 < 75 && num2 > 70) {
-                System.out.println("Your number " + num2 + " is very near to guess number");
-            }
-            else if (num2 < 80 && num2 > 70) {
-                System.out.println("Your number " + num2 + " is near to guess number");
-            }
-            else {
-                System.out.println("Your guess is out of range, try again");
+
+            if (!isGuessed) {
+                if (gap <= 20) {
+                    System.out.println(" Extremely close!");
+                } else if (gap <= 10) {
+                    System.out.println(" Close!");
+                } else if (gap <= 60) {
+                    System.out.println(" Quite far!");
+                } else {
+                    System.out.println(" Very far!");
+                }
             }
         }
+
+        System.out.println("Total attempts: " + tries);
     }
 
     public static void main(String[] args) {
-
-        
-        GuessGame ng = new GuessGame(76);
-        ng.check();
+        GuessGame game = new GuessGame(50);
+        game.playGame();
     }
 }
+
